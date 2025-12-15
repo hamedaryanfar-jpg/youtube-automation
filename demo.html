@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎬 YouTube Auto Video Generator - Demo</title>
+  <meta name="description" content="سیستم اتوماسیون ساخت و آپلود ویدیوهای جوک به یوتیوب">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      color: white;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 50px;
+      animation: fadeInDown 0.8s ease-out;
+    }
+    
+    .header h1 {
+      font-size: 48px;
+      font-weight: 900;
+      margin-bottom: 20px;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    
+    .header .emoji {
+      font-size: 80px;
+      animation: bounce 2s infinite;
+    }
+    
+    .header p {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+    
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+    
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: fadeInUp 0.8s ease-out;
+    }
+    
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 48px rgba(31, 38, 135, 0.5);
+    }
+    
+    .card-icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+    
+    .card h2 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    
+    .card p {
+      opacity: 0.9;
+      line-height: 1.8;
+    }
+    
+    .features {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 50px;
+    }
+    
+    .features h2 {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 30px;
+    }
+    
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 10px;
+    }
+    
+    .feature-icon {
+      font-size: 32px;
+    }
+    
+    .demo-section {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 50px;
+    }
+    
+    .demo-section h2 {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 30px;
+    }
+    
+    .video-demo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+    
+    .video-preview {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .video-placeholder {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      aspect-ratio: 9/16;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      margin-bottom: 15px;
+    }
+    
+    .steps {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 50px;
+    }
+    
+    .steps h2 {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 30px;
+    }
+    
+    .step {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+    
+    .step-number {
+      font-size: 32px;
+      font-weight: 900;
+      width: 60px;
+      height: 60px;
+      background: white;
+      color: #667eea;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    
+    .step-content h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    
+    .step-content p {
+      opacity: 0.9;
+    }
+    
+    .cta {
+      text-align: center;
+      padding: 40px;
+    }
+    
+    .btn {
+      display: inline-block;
+      background: white;
+      color: #667eea;
+      padding: 20px 50px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 20px;
+      margin: 10px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+    
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 48px rgba(0, 0, 0, 0.3);
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+    
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+    
+    .stat {
+      text-align: center;
+    }
+    
+    .stat-value {
+      font-size: 48px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+    
+    .stat-label {
+      opacity: 0.9;
+    }
+    
+    .footer {
+      text-align: center;
+      opacity: 0.7;
+      padding: 20px;
+    }
+    
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 32px;
+      }
+      
+      .video-demo {
+        grid-template-columns: 1fr;
+      }
+      
+      .step {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="emoji">🎬</div>
+      <h1>YouTube Auto Video Generator</h1>
+      <p>سیستم اتوماسیون ساخت و آپلود ویدیوهای جوک به یوتیوب</p>
+    </div>
+    
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-value">⏱️ 1h</div>
+        <div class="stat-label">فاصله هر آپلود</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">⚡ 10s</div>
+        <div class="stat-label">مدت هر ویدیو</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">🤖 AI</div>
+        <div class="stat-label">تولید محتوا</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">🌐 24/7</div>
+        <div class="stat-label">فعال</div>
+      </div>
+    </div>
+    
+    <!-- Main Cards -->
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🎭</div>
+        <h2>تولید جوک با AI</h2>
+        <p>استفاده از Gemini AI برای تولید جوک‌های خنده‌دار و منحصربه‌فرد فارسی. هر جوک یکتا و بدون تکرار!</p>
+      </div>
+      
+      <div class="card">
+        <div class="card-icon">🎨</div>
+        <h2>ساخت ویدیو</h2>
+        <p>تبدیل خودکار جوک به ویدیوی 10 ثانیه‌ای با انیمیشن، تصاویر پس‌زمینه زیبا و طراحی حرفه‌ای.</p>
+      </div>
+      
+      <div class="card">
+        <div class="card-icon">📤</div>
+        <h2>آپلود اتوماتیک</h2>
+        <p>آپلود خودکار به YouTube Shorts با متادیتای بهینه‌شده برای SEO و دسترسی بیشتر.</p>
+      </div>
+    </div>
+    
+    <!-- Demo Section -->
+    <div class="demo-section">
+      <h2>🎥 نمونه خروجی</h2>
+      <div class="video-demo">
+        <div class="video-preview">
+          <div class="video-placeholder">😂</div>
+          <h3>ویدیوی جوک</h3>
+          <p>10 ثانیه | Full HD | فارسی</p>
+        </div>
+        <div class="video-preview">
+          <div class="video-placeholder">🎬</div>
+          <h3>YouTube Shorts</h3>
+          <p>آماده برای ویرال شدن!</p>
+        </div>
+      </div>
+      <p style="text-align: center; opacity: 0.8;">
+        هر ساعت یک ویدیوی جدید به صورت خودکار ساخته و آپلود می‌شود
+      </p>
+    </div>
+    
+    <!-- Features -->
+    <div class="features">
+      <h2>✨ ویژگی‌ها</h2>
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-icon">✅</div>
+          <div>کاملاً خودکار</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🔐</div>
+          <div>امن و قابل اعتماد</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">⚡</div>
+          <div>سریع و کارآمد</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📊</div>
+          <div>مانیتورینگ کامل</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">💰</div>
+          <div>مقرون به صرفه</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🌍</div>
+          <div>Cloudflare Global Network</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Steps -->
+    <div class="steps">
+      <h2>🚀 چطور کار می‌کنه؟</h2>
+      
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3>تولید جوک</h3>
+          <p>Gemini AI یک جوک کوتاه و خنده‌دار فارسی تولید می‌کنه که قبلاً استفاده نشده باشه.</p>
+        </div>
+      </div>
+      
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3>انتخاب تصویر</h3>
+          <p>براساس موضوع جوک، یه تصویر زیبا و مرتبط از Unsplash انتخاب میشه.</p>
+        </div>
+      </div>
+      
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3>ساخت ویدیو</h3>
+          <p>با ترکیب تصویر، متن انیمیت‌شده و افکت‌ها، یه ویدیوی 10 ثانیه‌ای ساخته میشه.</p>
+        </div>
+      </div>
+      
+      <div class="step">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <h3>آپلود به یوتیوب</h3>
+          <p>ویدیو به صورت خودکار با عنوان، توضیحات و تگ‌های بهینه‌شده آپلود میشه.</p>
+        </div>
+      </div>
+      
+      <div class="step">
+        <div class="step-number">5</div>
+        <div class="step-content">
+          <h3>تکرار</h3>
+          <p>این فرآیند هر ساعت یکبار تکرار میشه. کاملاً خودکار و بدون نیاز به دخالت شما! 🎉</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- CTA -->
+    <div class="cta">
+      <h2 style="margin-bottom: 30px;">آماده برای شروع؟</h2>
+      <a href="https://github.com" class="btn">📥 دانلود کد</a>
+      <a href="DEPLOYMENT.md" class="btn btn-secondary">📖 راهنمای نصب</a>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+      <p>ساخته شده با ❤️ و AI</p>
+      <p>Powered by Cloudflare Workers, Gemini AI & YouTube API</p>
+    </div>
+  </div>
+</body>
+</html>

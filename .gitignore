@@ -1,0 +1,27 @@
+node_modules/
+.env
+.dev.vars
+.wrangler/
+dist/
+*.log
+.DS_Store
+
+# Credentials
+client_secret.json
+tokens.json
+credentials/
+
+# Temporary files
+temp/
+output/
+*.mp4
+*.mp3
+*.png
+*.jpg
+*.gif
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

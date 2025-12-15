@@ -1,0 +1,77 @@
+name: Create Joke Video
+
+# این workflow با Repository Dispatch از Cloudflare Worker trigger میشه
+on:
+  repository_dispatch:
+    types: [create-video]
+  workflow_dispatch:  # برای اجرای دستی
+    inputs:
+      joke_text:
+        description: 'متن جوک'
+        required: true
+      topic:
+        description: 'موضوع برای انتخاب تصویر'
+        required: true
+        default: 'funny'
+
+jobs:
+  create-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10  # حداکثر 10 دقیقه
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg imagemagick fonts-noto
+      
+      - name: Install dependencies
+        run: |
+          npm install canvas gifencoder
+          npm install axios
+      
+      - name: Download Persian font
+        run: |
+          # دانلود فونت Vazirmatn
+          wget https://github.com/rastikerdar/vazirmatn/releases/download/v33.003/Vazirmatn-font-face.zip
+          unzip Vazirmatn-font-face.zip -d /tmp/fonts
+          sudo mkdir -p /usr/share/fonts/truetype/vazirmatn
+          sudo cp /tmp/fonts/*.ttf /usr/share/fonts/truetype/vazirmatn/ || true
+          sudo fc-cache -f -v
+      
+      - name: Create video with FFmpeg
+        env:
+          JOKE_TEXT: ${{ github.event.client_payload.joke_text || github.event.inputs.joke_text }}
+          TOPIC: ${{ github.event.client_payload.topic || github.event.inputs.topic }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+        run: |
+          node .github/scripts/create-video.js
+      
+      - name: Upload video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: joke-video-${{ github.run_id }}
+          path: output/video.mp4
+          retention-days: 1
+      
+      - name: Notify Cloudflare Worker
+        env:
+          WORKER_WEBHOOK: ${{ secrets.WORKER_WEBHOOK_URL }}
+          VIDEO_ID: ${{ github.run_id }}
+        run: |
+          # ارسال نوتیفیکیشن به Worker که ویدیو آمادست
+          curl -X POST "$WORKER_WEBHOOK" \
+            -H "Content-Type: application/json" \
+            -d "{
+              \"status\": \"success\",
+              \"videoId\": \"$VIDEO_ID\",
+              \"downloadUrl\": \"https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts\"
+            }"

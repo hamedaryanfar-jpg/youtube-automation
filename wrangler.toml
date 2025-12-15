@@ -1,0 +1,51 @@
+name = "youtube-auto-uploader"
+main = "src/worker-simple.js"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+# اجرا هر 1 ساعت یکبار
+[triggers]
+crons = ["0 * * * *"]  # At minute 0 of every hour
+
+# متغیرهای عمومی
+[vars]
+VIDEO_DURATION = "10"
+LANGUAGE = "fa"
+VIDEO_WIDTH = "1080"
+VIDEO_HEIGHT = "1920"  # Vertical format for YouTube Shorts
+FPS = "30"
+
+# Secrets - باید با wrangler secret put تنظیم بشن:
+# wrangler secret put GEMINI_API_KEY
+# wrangler secret put YOUTUBE_CLIENT_ID
+# wrangler secret put YOUTUBE_CLIENT_SECRET
+# wrangler secret put YOUTUBE_REFRESH_TOKEN
+# wrangler secret put UNSPLASH_ACCESS_KEY
+
+# KV Namespace برای ذخیره OAuth tokens و history
+[[kv_namespaces]]
+binding = "STORAGE"
+id = "90d01a5c049e4ca583904a4e90e9ac3d"
+preview_id = "7938465dd37f470ea411672d62a3a8d7"
+
+# R2 Bucket برای ذخیره موقت ویدیوها (اختیاری - غیرفعال)
+# [[r2_buckets]]
+# binding = "VIDEO_BUCKET"
+# bucket_name = "youtube-videos"
+# preview_bucket_name = "youtube-videos-preview"
+
+# محدودیت‌های منابع (فقط برای paid plans)
+# [limits]
+# cpu_ms = 50000
+
+# Build configuration
+[build]
+command = "echo 'No build step required'"
+
+[env.production]
+name = "youtube-auto-uploader-prod"
+vars = { ENVIRONMENT = "production" }
+
+[env.staging]
+name = "youtube-auto-uploader-staging"
+vars = { ENVIRONMENT = "staging" }

@@ -1,0 +1,32 @@
+{
+  "name": "youtube-auto-uploader",
+  "version": "1.0.0",
+  "description": "Automated YouTube short video generator with AI jokes",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:assistant": "node scripts/deploy-assistant.js",
+    "auth": "node scripts/youtube-auth.js",
+    "test-joke": "node scripts/test-joke.js"
+  },
+  "keywords": [
+    "youtube",
+    "automation",
+    "cloudflare-workers",
+    "ai",
+    "video-generation",
+    "persian",
+    "jokes"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@google/generative-ai": "^0.1.3",
+    "googleapis": "^128.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "^3.22.1",
+    "dotenv": "^16.3.1"
+  }
+}
