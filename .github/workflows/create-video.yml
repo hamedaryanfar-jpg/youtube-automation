@@ -1,4 +1,4 @@
-'name: Create and Upload Joke Video
+name: Create and Upload Joke Video
 
 on:
   repository_dispatch:
@@ -85,4 +85,4 @@ jobs:
           echo "❌ Workflow failed!"
           if [ -f output/upload-error.json ]; then
             cat output/upload-error.json
-          fi'
+          fi
